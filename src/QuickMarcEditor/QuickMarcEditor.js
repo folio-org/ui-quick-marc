@@ -737,6 +737,7 @@ QuickMarcEditor.propTypes = {
 
 export default stripesFinalForm({
   navigationCheck: true,
+  preserveWhitespace: true,
   mutators: {
     initializeWithPreEditedValues: ([records], state, tools) => {
       tools.changeValue(state, 'records', () => records);

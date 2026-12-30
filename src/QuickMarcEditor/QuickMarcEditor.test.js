@@ -750,6 +750,30 @@ describe('Given QuickMarcEditor', () => {
     });
   });
 
+  describe('when saving a field whose content has trailing whitespace', () => {
+    it('should submit the content without trimming it', async () => {
+      const {
+        getByTestId,
+        getByText,
+      } = renderQuickMarcEditor();
+
+      fireEvent.change(getByTestId('content-field-3'), { target: { value: '$a Test title ' } });
+      await act(() => fireEvent.click(getByText('stripes-acq-components.FormFooter.save')));
+
+      await waitFor(() => {
+        expect(onSubmitMock).toHaveBeenCalledWith(
+          expect.objectContaining({
+            records: expect.arrayContaining([
+              expect.objectContaining({ tag: '110', content: '$a Test title ' }),
+            ]),
+          }),
+          expect.anything(),
+          expect.anything(),
+        );
+      });
+    });
+  });
+
   describe('when there is an httpError', () => {
     describe('when it is a NOT_FOUND code', () => {
       it('should show a correct toast message', () => {
