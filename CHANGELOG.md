@@ -7,6 +7,7 @@
 * [UIQM-835](https://issues.folio.org/browse/UIQM-835) Set default field 008 values when creating a new authority.
 * [UIQM-839](https://issues.folio.org/browse/UIQM-839) Upgrade to jest-config-stripes v5.
 * [UIQM-838](https://issues.folio.org/browse/UIQM-838) FE: Update LoC MARC bib specification for field 008 (Continuing resources).
+* [UIQM-845](https://issues.folio.org/browse/UIQM-845) Preserve whitespace when saving in QuickMarcEditor.
 
 ## [11.0.2](https://github.com/folio-org/ui-quick-marc/tree/v11.0.2) (2026-11-06)
 
